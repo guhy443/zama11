@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zama Emoji Puzzle 🔐</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100vh;
+    }
+    h1 {
+      font-size: 2rem;
+    }
+    .emoji {
+      font-size: 3rem;
+      margin: 20px;
+    }
+    input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7eb3;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff6f91;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧩 Zama FHE Puzzle — Decrypt the Emoji!</h1>
+  <p class="emoji">🧮 ➕ 💡 = 💬</p>
+  <p>Hint: Something Zama helps AI to do — while keeping data private!</p>
+
+  <input type="text" id="answer" placeholder="Enter your guess here...">
+  <button onclick="checkAnswer()">Submit</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function checkAnswer() {
+      const user = document.getElementById("answer").value.trim().toLowerCase();
+      const correct = ["private computation", "confidential computation"];
+      const result = document.getElementById("result");
+
+      if (correct.includes(user)) {
+        result.innerHTML = "✅ Correct! It’s <b>Private Computation</b> 🔐";
+      } else if (user === "") {
+        result.innerHTML = "🕵️ Type your guess first!";
+      } else {
+        result.innerHTML = "❌ Nope! Try again…";
+      }
+    }
+  </script>
+
+</body>
+</html>
